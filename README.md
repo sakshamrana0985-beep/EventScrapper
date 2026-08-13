@@ -34,16 +34,32 @@ page, ICP fit score, why they're a lead, confidence.
 ## Setup
 
 ```bash
-pip install requests beautifulsoup4 pandas openpyxl
-pip install playwright && playwright install chromium   # only for JS-heavy sites
+pip install -r requirements.txt
+playwright install chromium   # only needed for JS-heavy exhibitor pages
 
-export GROQ_API_KEY=...      # console.groq.com — free, no credit card
-export GEMINI_API_KEY=...    # aistudio.google.com — free fallback
+cp .env.example .env          # fill in GROQ_API_KEY / GEMINI_API_KEY
+cp config.example.yaml config.yaml
 ```
 
-Then edit the config block at the bottom of `src/exhibitor_intel.py`:
-set `EVENT_URL`, `EVENT_NAME`, your `ICP` description, and the CSS selectors
-for the event's exhibitor cards.
+Edit `config.yaml`: set the event URL/name, your ICP description, and the
+CSS selectors for the event's exhibitor cards (right-click one card in your
+browser → Inspect, read the class names off).
+
+Then run it:
+
+```bash
+python -m src.exhibitor_intel --limit 10          # quick sanity check
+python -m src.exhibitor_intel                      # full run
+python -m src.exhibitor_intel --resume              # continue an interrupted run
+```
+
+All config values can also be passed as flags (`--url`, `--event-name`,
+`--icp`, `--out`, `--limit`), which override `config.yaml`.
+
+Every fetch and LLM classification is cached in `data/cache.db`, so re-runs
+are fast and free. `--resume` additionally skips companies a previous run
+already finished, so a run that dies partway through picks up where it left
+off. Logs land in `logs/run.log` and explain every skipped or blank row.
 
 ## Free tier maths
 
@@ -63,7 +79,8 @@ show costs nothing and runs in about 45 minutes (rate-limited on purpose).
 
 ## Roadmap
 
-- [ ] `--event` CLI flag instead of editing the file
+- [x] CLI flags + `config.yaml` instead of editing the file
+- [x] SQLite cache for fetches and LLM calls, plus `--resume`
 - [ ] Site-specific adapters (Swapcard, Map Your Show) so selectors are automatic
 - [ ] Swap the requests layer for Crawl4AI (cleaner markdown → better LLM output)
 - [ ] Dedupe against a CRM export so known accounts are flagged

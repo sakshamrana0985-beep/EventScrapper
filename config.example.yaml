@@ -1,0 +1,36 @@
+# Copy this file to config.yaml and fill in your event details.
+# Every value here can also be overridden on the command line, e.g.
+#   python -m src.exhibitor_intel --url https://... --event-name "Foo 2026"
+
+event:
+  url: "https://example-event.com/exhibitor-list"
+  name: "Example Manufacturing Expo 2026"
+
+icp: >
+  Mid-to-large manufacturing, automotive, aerospace and industrial engineering
+  companies that design physical products and would benefit from CAD,
+  simulation, PLM or digital twin software.
+
+# CSS selectors for the exhibitor directory. Right-click one exhibitor card
+# in your browser -> Inspect, and read these off. link/booth are optional.
+selectors:
+  item: "div.exhibitor-card"
+  name: "h3"
+  link: "a"
+  booth: "span.booth"
+
+# Only needed if the exhibitor list is rendered by JavaScript (requests +
+# BeautifulSoup returns an empty list of cards).
+render:
+  use_playwright: false
+  wait_selector: null
+
+output:
+  out: "data/output/exhibitor_intel"
+  limit: null
+
+cache:
+  path: "data/cache.db"
+
+logging:
+  path: "logs/run.log"

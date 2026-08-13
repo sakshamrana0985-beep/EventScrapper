@@ -79,15 +79,15 @@ piece — do not let scope creep delay the first real run.
 Starting code already exists in `src/exhibitor_intel.py` and
 `src/playwright_loader.py`. Tasks:
 
-- [ ] Move config out of `__main__` into a `config.yaml` + CLI args
+- [x] Move config out of `__main__` into a `config.yaml` + CLI args
       (`--url`, `--event-name`, `--icp`, `--out`, `--limit`)
-- [ ] Move secrets to `.env` via `python-dotenv`
-- [ ] Add SQLite cache (`data/cache.db`) keyed on URL so re-runs don't re-fetch
+- [x] Move secrets to `.env` via `python-dotenv`
+- [x] Add SQLite cache (`data/cache.db`) keyed on URL so re-runs don't re-fetch
       or re-spend LLM quota. This matters — you will re-run many times.
-- [ ] Add resumability: if the run dies at company 240 of 400, `--resume`
+- [x] Add resumability: if the run dies at company 240 of 400, `--resume`
       continues instead of restarting
-- [ ] Structured logging to `logs/run.log` (which URLs skipped and why)
-- [ ] Graceful degradation: any single company failing must never kill the run
+- [x] Structured logging to `logs/run.log` (which URLs skipped and why)
+- [x] Graceful degradation: any single company failing must never kill the run
 
 **Acceptance:** run against one real event, produce a populated .xlsx, zero
 crashes, log explains every blank row.
